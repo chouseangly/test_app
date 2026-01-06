@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Dashboard\ProductOptionController;
 use App\Http\Controllers\Dashboard\ProductsController;
 use App\Http\Middleware\NsRestrictMiddleware;
 use Illuminate\Support\Facades\Route;
@@ -41,3 +42,5 @@ Route::post( 'products/{product}/units/conversion', [ ProductsController::class,
 
 Route::put( 'products/{identifier}/variations/{variation_id}', [ ProductsController::class, 'editSingleVariation' ] )->middleware( NsRestrictMiddleware::arguments( 'nexopos.update.products' ) );
 Route::put( 'products/{product}', [ ProductsController::class, 'updateProduct' ] )->middleware( NsRestrictMiddleware::arguments( 'nexopos.update.products' ) );
+
+Route::get( 'products/options/{option}/values', [ ProductOptionController::class, 'getOptionValues' ] )->name( 'api.products.options.values.get' );

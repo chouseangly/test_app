@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Dashboard\CategoryController;
+use App\Http\Controllers\Dashboard\ProductOptionController;
 use App\Http\Controllers\Dashboard\ProductsController;
 use Illuminate\Support\Facades\Route;
 
@@ -16,3 +17,8 @@ Route::get( '/products/categories/create', [ CategoryController::class, 'createC
 Route::get( '/products/categories/edit/{category}', [ CategoryController::class, 'editCategory' ] )->name( ns()->routeName( 'ns.dashboard.categories.edit' ) );
 Route::get( '/products/categories/compute-products/{category}', [ CategoryController::class, 'computeCategoryProducts' ] )->name( ns()->routeName( 'ns.dashboard.products.categories.compute' ) );
 Route::get( '/products/stock-flow-records', [ CategoryController::class, 'showStockFlowCrud' ] )->name( ns()->routeName( 'ns.dashboard.products.stock-flow-records' ) );
+
+Route::get( '/products/options', [ ProductOptionController::class, 'listOptions' ] )->name( ns()->routeName( 'ns.dashboard.products.options' ) );
+Route::get( '/products/options/create', [ ProductOptionController::class, 'createOption' ] )->name( ns()->routeName( 'ns.dashboard.products.options.create' ) );
+Route::get( '/products/options/edit/{option}', [ ProductOptionController::class, 'editOption' ] )->name( ns()->routeName( 'ns.dashboard.products.options.edit' ) );
+Route::get( '/products/options/manage/{option}', [ ProductOptionController::class, 'manageOptionValues' ] )->name( ns()->routeName( 'ns.dashboard.products.options.manage' ) );

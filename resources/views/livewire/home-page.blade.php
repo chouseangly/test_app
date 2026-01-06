@@ -1,6 +1,6 @@
 <div>
     @livewire('home.hero-section')
-    @livewire('home.categories-section')
-    @livewire('home.brand-section')
-    @livewire('home.customer-review-section')
+    @livewire('home.feature-products-section')
+    @livewire('home.promotion-banner-section')
+    @livewire('home.recommended-for-you-section')
 </div>

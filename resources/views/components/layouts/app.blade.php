@@ -9,7 +9,7 @@
         @vite(['resources/css/frontstore.css', 'resources/js/app.js'])
         @livewireStyles
     </head>
-    <body class="bg-white dark:bg-dark">
+    <body class="bg-white dark:bg-dark" x-data="{ desktopMenuOpen: false, mobileMenuOpen: false}">
         @livewire('partials.header')
         <main>
             {{ $slot }}

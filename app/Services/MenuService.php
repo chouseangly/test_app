@@ -219,22 +219,41 @@ class MenuService
                     'nexopos.read.products-units',
                     'nexopos.create.products-units',
                     'nexopos.read.products-units',
+                    'nexopos.read.products-options',
                     'nexopos.create.products-units',
                     'nexopos.make.products-adjustments',
+                ],
+                activedWhen: [
+                    'products',
+                    'products/create',
+                    'products/edit',
+                    'products/print-labels',
+                    'products/categories',
+                    'units',
+                    'units/create',
+                    'units/edit',
+                    'units/groups',
+                    'units/groups/create',
+                    'units/groups/edit',
+                    'products/options',
+                    'products/options/create',
+                    'products/options/edit',
+                    'products/stock-adjustment',
+                    'products/stock-flow-records',
                 ],
                 childrens: AsideMenu::childrens(
                     AsideMenu::subMenu(
                         label: __( 'Products' ),
                         identifier: 'products',
                         permissions: [ 'nexopos.read.products' ],
-                        href: ns()->url( '/dashboard/products' )
+                        href: ns()->url( '/dashboard/products' ),
                     ),
-                    AsideMenu::subMenu(
-                        label: __( 'Create Product' ),
-                        identifier: 'create-products',
-                        permissions: [ 'nexopos.create.products' ],
-                        href: ns()->url( '/dashboard/products/create' )
-                    ),
+                    // AsideMenu::subMenu(
+                    //     label: __( 'Create Product' ),
+                    //     identifier: 'create-products',
+                    //     permissions: [ 'nexopos.create.products' ],
+                    //     href: ns()->url( '/dashboard/products/create' )
+                    // ),
                     AsideMenu::subMenu(
                         label: __( 'Print Labels' ),
                         identifier: 'labels-printing',
@@ -247,35 +266,41 @@ class MenuService
                         permissions: [ 'nexopos.read.categories' ],
                         href: ns()->url( '/dashboard/products/categories' )
                     ),
-                    AsideMenu::subMenu(
-                        label: __( 'Create Category' ),
-                        identifier: 'create-categories',
-                        permissions: [ 'nexopos.create.categories' ],
-                        href: ns()->url( '/dashboard/products/categories/create' )
-                    ),
+                    // AsideMenu::subMenu(
+                    //     label: __( 'Create Category' ),
+                    //     identifier: 'create-categories',
+                    //     permissions: [ 'nexopos.create.categories' ],
+                    //     href: ns()->url( '/dashboard/products/categories/create' )
+                    // ),
                     AsideMenu::subMenu(
                         label: __( 'Units' ),
                         identifier: 'units',
                         permissions: [ 'nexopos.read.products-units' ],
                         href: ns()->url( '/dashboard/units' )
                     ),
-                    AsideMenu::subMenu(
-                        label: __( 'Create Unit' ),
-                        identifier: 'create-units',
-                        permissions: [ 'nexopos.create.products-units' ],
-                        href: ns()->url( '/dashboard/units/create' )
-                    ),
+                    // AsideMenu::subMenu(
+                    //     label: __( 'Create Unit' ),
+                    //     identifier: 'create-units',
+                    //     permissions: [ 'nexopos.create.products-units' ],
+                    //     href: ns()->url( '/dashboard/units/create' )
+                    // ),
                     AsideMenu::subMenu(
                         label: __( 'Unit Groups' ),
                         identifier: 'unit-groups',
                         permissions: [ 'nexopos.read.products-units' ],
                         href: ns()->url( '/dashboard/units/groups' )
                     ),
+                    // AsideMenu::subMenu(
+                    //     label: __( 'Create Unit Groups' ),
+                    //     identifier: 'create-unit-groups',
+                    //     permissions: [ 'nexopos.create.products-units' ],
+                    //     href: ns()->url( '/dashboard/units/groups/create' )
+                    // ),
                     AsideMenu::subMenu(
-                        label: __( 'Create Unit Groups' ),
-                        identifier: 'create-unit-groups',
-                        permissions: [ 'nexopos.create.products-units' ],
-                        href: ns()->url( '/dashboard/units/groups/create' )
+                        label: __( 'Options' ),
+                        identifier: 'options',
+                        permissions: [ 'nexopos.read.products-options' ],
+                        href: ns()->url( '/dashboard/products/options' )
                     ),
                     AsideMenu::subMenu(
                         label: __( 'Stock Adjustment' ),
@@ -585,9 +610,17 @@ class MenuService
     public function toggleActive()
     {
         foreach ( $this->menus as $identifier => &$menu ) {
-            if ( isset( $menu[ 'href' ] ) && $menu[ 'href' ] === url()->current() ) {
+
+            $activedWhen = $menu[ 'activedWhen' ] ?? [];
+            $togged = count( $activedWhen ) > 0 ? collect( $activedWhen )->contains( url()->current() ) : false;
+
+            if ( $togged || ( isset( $menu[ 'href' ] ) && $menu[ 'href' ] === url()->current() ) ) {
                 $menu[ 'toggled' ] = true;
             }
+
+            // if ( isset( $menu[ 'href' ] ) && $menu[ 'href' ] === url()->current() ) {
+            //     $menu[ 'toggled' ] = true;
+            // }
 
             if ( isset( $menu[ 'childrens' ] ) ) {
                 foreach ( $menu[ 'childrens' ] as $subidentifier => &$submenu ) {

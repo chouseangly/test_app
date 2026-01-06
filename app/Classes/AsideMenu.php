@@ -4,7 +4,7 @@ namespace App\Classes;
 
 class AsideMenu extends Menu
 {
-    public static function menu( string $label, string $identifier, string $href = '', array $childrens = [], $icon = 'la la-star', $permissions = [], $counter = 0, $show = true )
+    public static function menu( string $label, string $identifier, string $href = '', array $childrens = [], $icon = 'la la-star', $permissions = [], $counter = 0, $show = true, $activedWhen = [] )
     {
         return [
             $identifier => [
@@ -14,6 +14,7 @@ class AsideMenu extends Menu
                     'icon' => $icon,
                     'counter' => $counter,
                     'childrens' => $childrens,
+                    'activedWhen' => $activedWhen,
                     'show' => $show,
                 ],
                 ...( ! empty( $permissions ) ? [ 'permissions' => $permissions ] : [] ), // if no permission is set, it will not be included in the array
@@ -21,7 +22,7 @@ class AsideMenu extends Menu
         ];
     }
 
-    public static function subMenu( string $label, string $identifier, string $href = '', $icon = 'la la-star', $permissions = [], $show = true )
+    public static function subMenu( string $label, string $identifier, string $href = '', $icon = 'la la-star', $permissions = [], $show = true, $activedWhen = [] )
     {
         return [
             $identifier => [
@@ -30,6 +31,7 @@ class AsideMenu extends Menu
                     'href' => $href,
                     'icon' => $icon,
                     'show' => $show,
+                    'activedWhen' => $activedWhen,
                 ],
                 ...( ! empty( $permissions ) ? [ 'permissions' => $permissions ] : [] ), // if no permission is set, it will not be included in the array
             ],

@@ -5,6 +5,7 @@ namespace App\Listeners;
 use App\Crud\OrderCrud;
 use App\Crud\ProductCrud;
 use App\Crud\ProductHistoryCrud;
+use App\Crud\ProductOptionCrud;
 use App\Events\RenderCrudTableFooterEvent;
 
 class RenderCrudTableFooterEventListener
@@ -26,6 +27,7 @@ class RenderCrudTableFooterEventListener
             OrderCrud::class => $event->output->addView( 'pages.dashboard.orders.footer' ),
             ProductCrud::class => $event->output->addView( 'pages.dashboard.products.quantity-popup' ),
             ProductHistoryCrud::class => $event->output->addView( 'pages.dashboard.products.history' ),
+            ProductOptionCrud::class => $event->output->addView( 'pages.dashboard.products.product-option-values-manage-popup' ),
             default => null,
         };
     }

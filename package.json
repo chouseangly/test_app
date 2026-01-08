@@ -43,7 +43,7 @@
     "preline": "^3.2.3",
     "qrcode": "^1.5.4",
     "rxjs": "^7.8.1",
-    "vue": "^3.5.13",
+    "vue": "^3.5.26",
     "vue-chartjs": "^5.3.1",
     "vue-router": "^4.4.3",
     "vuedraggable": "^2.24.3"

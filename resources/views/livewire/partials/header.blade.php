@@ -79,7 +79,8 @@
         </a>
 
         <a
-          href="cart.html"
+          href="{{ route('cart') }}"
+          wire:navigate
           class="flex cursor-pointer flex-col items-center justify-center"
         >
           <svg
@@ -159,7 +160,7 @@
           </a>
 
           <a
-            href="cart.html"
+            href="{{ route('cart') }}" wire:navigate
             class="flex cursor-pointer flex-col items-center justify-center"
           >
             <svg
